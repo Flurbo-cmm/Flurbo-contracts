@@ -123,7 +123,8 @@ contract HybridPilotResolver is ReentrancyGuard {
         if (msg.sender != creator) revert Unauthorized();
         if (address(pool) != address(0) || target.code.length == 0) revert InvalidConfig();
         LsPilotPool candidate = LsPilotPool(target);
-        if (candidate.protocolVersion() != 5 || candidate.resolver() != address(this)
+        uint8 version = candidate.protocolVersion();
+        if ((version != 5 && version != 6) || candidate.resolver() != address(this)
             || candidate.settlementRulesHash() != rulesHash || address(candidate.collateral()) != address(collateral)
             || candidate.eventCount() != eventCount || candidate.closesAt() != closesAt) revert InvalidConfig();
         pool = candidate;
