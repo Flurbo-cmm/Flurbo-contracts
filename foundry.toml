@@ -25,3 +25,7 @@ fs_permissions = [{ access = "read-write", path = "./target/deployments" }]
 test = "replay"
 ffi = false
 fs_permissions = [{ access = "read", path = "./target/settlement-replay" }]
+
+[profile.joint_fixtures]
+test = "fixtures"
+fs_permissions = [{ access = "read-write", path = "./target/joint-fixtures" }]
